@@ -17,6 +17,7 @@ setlocal EnableDelayedExpansion
 ::      password sign-in / auto-logon support)
 ::   6. Turns off Notifications + the two "suggestions/tips" toggles
 ::   6b. Disables the left/right Windows keys (Scancode Map, after restart)
+::   6c. Turns off the Sticky/Filter/Toggle Keys keyboard shortcuts
 ::   7. Turns on automatic time zone detection (locations span
 ::      multiple zones, so this is location-based, not hardcoded)
 ::   8. Opens netplwiz for the one step that still needs a click
@@ -183,6 +184,19 @@ echo ===============================================
 :: HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layout and restart.
 reg add "HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layout" /v "Scancode Map" /t REG_BINARY /d 00000000000000000300000000005be000005ce000000000 /f
 echo   Windows keys will be disabled after the next restart.
+
+echo.
+echo ===============================================
+echo  Step 7c: Turning off Sticky, Filter and Toggle Keys shortcuts
+echo ===============================================
+:: Stops the pop-ups from pressing Shift 5 times, holding right Shift for
+:: 8 seconds, or holding Num Lock for 5 seconds. Shift still types normally.
+:: Current user only, applies at next sign-in or restart.
+:: To undo: set the Flags values back to 510, 126 and 62.
+reg add "HKCU\Control Panel\Accessibility\StickyKeys" /v Flags /t REG_SZ /d 506 /f
+reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v Flags /t REG_SZ /d 122 /f
+reg add "HKCU\Control Panel\Accessibility\ToggleKeys" /v Flags /t REG_SZ /d 58 /f
+echo   These shortcuts will be off after the next restart.
 
 echo.
 echo ===============================================
